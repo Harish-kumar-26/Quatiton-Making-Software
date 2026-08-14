@@ -1,0 +1,410 @@
+/* ═══════════════════════════════════════════════════════════════
+   VEDAVAKYA — Mobile Responsive Overrides
+   All rules are scoped to max-width: 767px so desktop is
+   100% untouched. Desktop styles live in index.css only.
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 767px) {
+
+  /* ── AppShell inner content ─────────────────────────────────── */
+  /* Give enough top padding so content clears the mobile top bar */
+  .app-main-content > div {
+    padding: 72px 16px 80px !important;
+  }
+
+  /* ── Page Header ────────────────────────────────────────────── */
+  .page-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+  }
+  .page-header > * {
+    width: 100% !important;
+  }
+  .page-header .btn,
+  .page-header a.btn,
+  .page-header button.btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* ── Typography on mobile ───────────────────────────────────── */
+  h1 { font-size: 1.25rem !important; }
+
+  /* ── Card base ──────────────────────────────────────────────── */
+  .card, .glass-card {
+    border-radius: 10px !important;
+  }
+
+  /* ── Modal ──────────────────────────────────────────────────── */
+  .modal {
+    border-radius: 12px !important;
+    max-height: 95vh !important;
+  }
+  .modal-body {
+    padding: 16px !important;
+  }
+  .modal-header {
+    padding: 14px 16px !important;
+  }
+  .modal-footer {
+    padding: 12px 16px !important;
+    flex-wrap: wrap !important;
+  }
+  .modal-footer .btn {
+    flex: 1 !important;
+    justify-content: center !important;
+    min-width: 120px !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     LOGIN PAGE
+     ──────────────────────────────────────────────────────────── */
+  .login-card {
+    flex-direction: column !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    min-height: 100vh !important;
+  }
+
+  /* Hide the left branding panel stats row on mobile to save space */
+  .login-card > div:first-child {
+    padding: 28px 24px !important;
+    flex: none !important;
+    min-height: auto !important;
+  }
+
+  /* Hide the long stats row at the bottom of the branding panel */
+  .login-card > div:first-child > div:last-child {
+    display: none !important;
+  }
+
+  /* Make the h1 in the branding panel smaller */
+  .login-card > div:first-child h1 {
+    font-size: 24px !important;
+  }
+
+  /* Form panel */
+  .login-card > div:last-child {
+    padding: 32px 24px !important;
+    flex: 1 !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     DASHBOARD
+     ──────────────────────────────────────────────────────────── */
+
+  /* Welcome banner: stack vertically */
+  .dashboard-welcome-banner {
+    flex-direction: column !important;
+    padding: 20px 16px !important;
+    gap: 16px !important;
+  }
+
+  /* Stats grid: 2 columns on mobile */
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Stat card: smaller padding */
+  .dashboard-stats-grid .card {
+    padding: 14px 12px !important;
+  }
+
+  /* Charts grid: single column, no span */
+  .dashboard-charts-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Override the span 2 on the line chart card */
+  .dashboard-line-chart-card {
+    grid-column: span 1 !important;
+  }
+
+  /* Make line chart scrollable horizontally on mobile */
+  .dashboard-line-chart-card .chart-scroll-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Main split row (Recent Quotes + Quick Actions): single column */
+  .dashboard-main-split {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Recent Quotes full-width column override */
+  .dashboard-recent-quotes-col {
+    grid-column: span 1 !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     DATA TABLES → MOBILE CARD ROWS
+     Converts all .data-table tables into stacked card-style rows
+     ──────────────────────────────────────────────────────────── */
+
+  /* Hide the thead on mobile */
+  .data-table thead {
+    display: none !important;
+  }
+
+  /* Make the table itself a block */
+  .data-table,
+  .data-table tbody,
+  .data-table tbody tr {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* Each row becomes a card */
+  .data-table tbody tr {
+    border: 1px solid var(--color-border) !important;
+    border-radius: 8px !important;
+    margin: 0 0 10px 0 !important;
+    padding: 12px 14px !important;
+    position: relative !important;
+    background: var(--color-surface) !important;
+    overflow: visible !important;
+  }
+  .data-table tbody tr:last-child {
+    margin-bottom: 0 !important;
+    border-bottom: 1px solid var(--color-border) !important;
+  }
+
+  /* Each cell is a flex row showing its label */
+  .data-table tbody td {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    padding: 4px 0 !important;
+    border-bottom: none !important;
+    font-size: 13px !important;
+    min-height: 0 !important;
+    vertical-align: top !important;
+    text-align: left !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: initial !important;
+  }
+
+  /* Add data-label pseudo content via attr — declared per-page below */
+  .data-table tbody td::before {
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    min-width: 90px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /* Action cells: no label, right-aligned */
+  .data-table tbody td.td-actions {
+    justify-content: flex-end !important;
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid var(--color-border) !important;
+  }
+  .data-table tbody td.td-actions::before {
+    display: none !important;
+  }
+
+  /* Override any inline maxWidth / overflow on cells */
+  .data-table tbody td > * {
+    max-width: 100% !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     QUOTE LIST TOOLBAR
+     ──────────────────────────────────────────────────────────── */
+  .quote-toolbar {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .quote-toolbar > div {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .quote-toolbar .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     CLIENTS TOOLBAR
+     ──────────────────────────────────────────────────────────── */
+  .clients-toolbar {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .clients-toolbar > div {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     SETTINGS LAYOUT
+     ──────────────────────────────────────────────────────────── */
+  .settings-layout {
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+  .settings-nav {
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 4px !important;
+    padding: 8px !important;
+    -webkit-overflow-scrolling: touch !important;
+    white-space: nowrap !important;
+  }
+  .settings-nav a,
+  .settings-nav button {
+    flex-shrink: 0 !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    border-radius: 8px !important;
+    white-space: nowrap !important;
+  }
+  .settings-content {
+    padding: 16px !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     QUOTE BUILDER FORM
+     ──────────────────────────────────────────────────────────── */
+  .quote-builder-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Line items table: also go card style */
+  .line-items-table {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     APPROVE / USERS PAGES — tables already handled above
+     ──────────────────────────────────────────────────────────── */
+
+  /* ─────────────────────────────────────────────────────────────
+     BOTTOM NAV BAR (new mobile bottom nav for fast access)
+     ──────────────────────────────────────────────────────────── */
+  .mobile-bottom-nav {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 60px !important;
+    z-index: 45 !important;
+    align-items: stretch !important;
+    background: var(--color-surface) !important;
+    border-top: 1px solid var(--color-border) !important;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.12) !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     GENERAL SPACING FIXES
+     ──────────────────────────────────────────────────────────── */
+
+  /* Cards with inline padding that's too large */
+  .stat-card {
+    padding: 14px 16px !important;
+  }
+
+  /* Section headers */
+  .section-header {
+    padding: 10px 14px !important;
+  }
+
+  /* Empty state */
+  .empty-state {
+    padding: 40px 20px !important;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     QUOTE BUILDER (New / Edit Quotation)
+     ──────────────────────────────────────────────────────────── */
+
+  /* Title bar: stack title and action buttons vertically */
+  .qb-title-bar {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .qb-title-actions {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+  .qb-title-actions .btn {
+    flex: 1 !important;
+    justify-content: center !important;
+    min-width: 120px !important;
+  }
+
+  /* Section 1: Customer + Subject — single column */
+  .qb-two-col {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Section 2: Narrative — single column (override fixed 200px column) */
+  .qb-narrative-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Section 3: Bill of Materials — hide table, show cards */
+  .qb-bom-desktop {
+    display: none !important;
+  }
+  .qb-bom-mobile {
+    display: block !important;
+  }
+
+  /* Section 4+5: Summary + Terms — single column */
+  .qb-summary-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Mobile sticky save bar — show on mobile */
+  .qb-mobile-save {
+    display: flex !important;
+    /* Sit just above the bottom nav bar (60px) */
+    bottom: 60px !important;
+  }
+
+} /* end @media (max-width: 767px) */
+
+/* ── Tablet range: 768px–1024px gentle adjustments ───────────── */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .app-main-content > div {
+    padding: 28px 20px !important;
+  }
+
+  /* Keep charts grid but allow wrapping */
+  .dashboard-charts-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  }
+}
+
+/* ── Desktop: always hide mobile-only elements ─────────────────── */
+@media (min-width: 768px) {
+  /* Hide the mobile BOM card view on desktop */
+  .qb-bom-mobile { display: none; }
+  /* Show the desktop BOM table */
+  .qb-bom-desktop { display: block; }
+  /* Hide the mobile sticky save bar on desktop */
+  .qb-mobile-save { display: none !important; }
+  /* Hide the bottom nav bar on desktop */
+  .mobile-bottom-nav { display: none !important; }
+}
+
