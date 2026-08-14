@@ -58,4 +58,4 @@ Double-click **`host.bat`**
 - **PDF Engine:** ReportLab
 
 ---
-*Developed for Vedavakya Services.
+*Developed for Vedavakya Services.*
